@@ -51,14 +51,7 @@ getNewColors();
 renderScreen();
 
 difficultyList.addEventListener("click", function (e) {
-  if (e.target.dataset.id === "easy") {
-    state.changeDifficulty("easy");
-  } else if (e.target.dataset.id === "medium") {
-    state.changeDifficulty("medium");
-  } else if (e.target.dataset.id === "hard") {
-    state.changeDifficulty("hard");
-  }
-
+  state.changeDifficulty(e.target.dataset.id);
   editClasses();
   getNewColors();
   newGame();
@@ -66,14 +59,7 @@ difficultyList.addEventListener("click", function (e) {
 });
 
 difficultyListModal.addEventListener("click", function (e) {
-  if (e.target.dataset.id === "easy") {
-    state.changeDifficulty("easy");
-  } else if (e.target.dataset.id === "medium") {
-    state.changeDifficulty("medium");
-  } else if (e.target.dataset.id === "hard") {
-    state.changeDifficulty("hard");
-  }
-
+  state.changeDifficulty(e.target.dataset.id);
   editClasses();
   renderModal();
   getNewColors();
