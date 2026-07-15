@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Memory Game</title>
+  </head>
+  <body>
+    <main class="container">
+      <h1 class="main-heading">Memory Game!</h1>
+      <p class="game-objective">
+        The goal of the game is to click on all squares only once! If you click
+        on the same square twice, you loose!
+      </p>
+      <div class="game">
+        <ul class="difficulty-list">
+          <li>
+            <button class="difficulty-btn btn-easy active">Easy</button>
+          </li>
+          <li>
+            <button class="difficulty-btn btn-medium">Medium</button>
+          </li>
+          <li>
+            <button class="difficulty-btn btn-hard">Hard</button>
+          </li>
+        </ul>
+        <ul class="easy"></ul>
+        <div class="counter-box">
+          <h2 class="counter-heading">Squares Clicked:</h2>
+          <h2 class="counter"></h2>
+        </div>
+      </div>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
