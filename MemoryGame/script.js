@@ -3,12 +3,21 @@
 const easyBtn = document.querySelector(".btn-easy");
 const mediumBtn = document.querySelector(".btn-medium");
 const hardBtn = document.querySelector(".btn-hard");
-const colorsList = document.querySelector(".easy");
+const easyBtnModal = document.querySelector(".modal-btn-easy");
+const mediumBtnModal = document.querySelector(".modal-btn-medium");
+const hardBtnModal = document.querySelector(".modal-btn-hard");
+const retryBtn = document.querySelector(".btn-retry");
+const colorsGrid = document.querySelector(".easy");
 const scoreEl = document.querySelector(".counter");
+const scoreElModal = document.querySelector(".modal-score");
+const difficultyList = document.querySelector(".difficulty-list");
+const difficultyListModal = document.querySelector(".modal-difficulty-list");
+const overlayEl = document.querySelector(".overlay");
+const modalEL = document.querySelector(".modal");
+const modalHeadingEl = document.querySelector(".modal-heading");
 
 const state = {
   colors: [],
-  colorsChecked: [],
   score: 0,
   difficulty: "easy",
 
@@ -22,51 +31,94 @@ const state = {
   increaseScore() {
     this.score++;
   },
+
+  changeIsClicked(id) {
+    const colorToChangeClicked = this.colors.find((elem) => elem.id === id);
+    colorToChangeClicked.isClicked = !colorToChangeClicked.isClicked;
+  },
+
+  checkIsClicked(id) {
+    const colorToCheckClicked = this.colors.find((elem) => elem.id === id);
+    return colorToCheckClicked.isClicked;
+  },
+
+  resetScore() {
+    this.score = 0;
+  },
 };
 
 getNewColors();
 renderScreen();
 
-easyBtn.addEventListener("click", function () {
-  state.changeDifficulty("easy");
+difficultyList.addEventListener("click", function (e) {
+  if (e.target.dataset.id === "easy") {
+    state.changeDifficulty("easy");
+  } else if (e.target.dataset.id === "medium") {
+    state.changeDifficulty("medium");
+  } else if (e.target.dataset.id === "hard") {
+    state.changeDifficulty("hard");
+  }
+
   editClasses();
   getNewColors();
+  newGame();
   renderScreen();
 });
 
-mediumBtn.addEventListener("click", function () {
-  state.changeDifficulty("medium");
+difficultyListModal.addEventListener("click", function (e) {
+  if (e.target.dataset.id === "easy") {
+    state.changeDifficulty("easy");
+  } else if (e.target.dataset.id === "medium") {
+    state.changeDifficulty("medium");
+  } else if (e.target.dataset.id === "hard") {
+    state.changeDifficulty("hard");
+  }
+
   editClasses();
+  renderModal();
   getNewColors();
+  newGame();
   renderScreen();
 });
 
-hardBtn.addEventListener("click", function () {
-  state.changeDifficulty("hard");
-  editClasses();
-  getNewColors();
-  renderScreen();
-});
-
-colorsList.addEventListener("click", (e) => {
-  if (state.colorsChecked.includes(e.target.dataset.id)) {
-    alert("You lose!");
-    resetGame();
-    renderScreen();
+colorsGrid.addEventListener("click", (e) => {
+  if (state.checkIsClicked(e.target.dataset.id)) {
+    renderModal();
   } else {
-    state.colorsChecked.push(e.target.dataset.id);
+    state.changeIsClicked(e.target.dataset.id);
     state.increaseScore();
     shuffle(state.colors);
     renderScreen();
   }
 
   if (state.score === state.colors.length) {
-    alert("Excellent! You win.");
-    resetGame();
-    getNewColors();
-    renderScreen();
+    renderModal();
   }
 });
+
+retryBtn.addEventListener("click", function () {
+  newGame();
+  renderModal();
+  renderScreen();
+});
+
+function newGame() {
+  for (let i = 0; i < state.colors.length; i++) {
+    state.colors[i].isClicked = false;
+  }
+  state.resetScore();
+}
+
+function loopNewColors(number) {
+  for (let i = 0; i < number; i++) {
+    const newColor = {
+      color: getRandomColor(),
+      id: crypto.randomUUID(),
+      isClicked: false,
+    };
+    state.colors.push(newColor);
+  }
+}
 
 function getNewColors() {
   for (let i = 0; i < 25; i++) {
@@ -74,37 +126,19 @@ function getNewColors() {
   }
 
   if (state.getDifficulty() === "easy") {
-    for (let i = 0; i < 9; i++) {
-      const newColor = {
-        color: getRandomColor(),
-        id: crypto.randomUUID(),
-      };
-      state.colors.push(newColor);
-    }
+    loopNewColors(9);
   } else if (state.getDifficulty() === "medium") {
-    for (let i = 0; i < 16; i++) {
-      const newColor = {
-        color: getRandomColor(),
-        id: crypto.randomUUID(),
-      };
-      state.colors.push(newColor);
-    }
+    loopNewColors(16);
   } else if (state.getDifficulty() === "hard") {
-    for (let i = 0; i < 25; i++) {
-      const newColor = {
-        color: getRandomColor(),
-        id: crypto.randomUUID(),
-      };
-      state.colors.push(newColor);
-    }
+    loopNewColors(25);
   }
 }
 
 function renderScreen() {
-  colorsList.innerHTML = "";
+  colorsGrid.innerHTML = "";
   for (let i = 0; i < state.colors.length; i++) {
     const listItem = document.createElement("li");
-    colorsList.append(listItem);
+    colorsGrid.append(listItem);
     listItem.style.backgroundColor = `${state.colors[i].color}`;
     listItem.dataset.id = `${state.colors[i].id}`;
   }
@@ -112,37 +146,61 @@ function renderScreen() {
   scoreEl.textContent = `${state.score} / ${state.colors.length}`;
 }
 
+function renderModal() {
+  scoreElModal.textContent = `${state.score} / ${state.colors.length}`;
+  if (modalEL.classList.contains("hidden")) {
+    modalEL.classList.remove("hidden");
+    overlayEl.classList.remove("hidden");
+  } else {
+    modalEL.classList.add("hidden");
+    overlayEl.classList.add("hidden");
+  }
+
+  if (state.score === state.colors.length) {
+    modalHeadingEl.textContent = "You win!";
+  } else {
+    modalHeadingEl.textContent = "You lose!";
+  }
+}
+
 function editClasses() {
   if (state.getDifficulty() === "easy") {
-    colorsList.classList.remove("medium");
-    colorsList.classList.remove("hard");
-    colorsList.classList.add("easy");
+    colorsGrid.classList.remove("medium");
+    colorsGrid.classList.remove("hard");
+    colorsGrid.classList.add("easy");
 
     easyBtn.classList.add("active");
     mediumBtn.classList.remove("active");
     hardBtn.classList.remove("active");
+
+    easyBtnModal.classList.add("active");
+    mediumBtnModal.classList.remove("active");
+    hardBtnModal.classList.remove("active");
   } else if (state.getDifficulty() === "medium") {
-    colorsList.classList.remove("easy");
-    colorsList.classList.remove("hard");
-    colorsList.classList.add("medium");
+    colorsGrid.classList.remove("easy");
+    colorsGrid.classList.remove("hard");
+    colorsGrid.classList.add("medium");
 
     easyBtn.classList.remove("active");
     mediumBtn.classList.add("active");
     hardBtn.classList.remove("active");
+
+    easyBtnModal.classList.remove("active");
+    mediumBtnModal.classList.add("active");
+    hardBtnModal.classList.remove("active");
   } else if (state.getDifficulty() === "hard") {
-    colorsList.classList.remove("medium");
-    colorsList.classList.remove("easy");
-    colorsList.classList.add("hard");
+    colorsGrid.classList.remove("medium");
+    colorsGrid.classList.remove("easy");
+    colorsGrid.classList.add("hard");
 
     easyBtn.classList.remove("active");
     mediumBtn.classList.remove("active");
     hardBtn.classList.add("active");
-  }
-}
 
-function resetGame() {
-  state.colorsChecked = [];
-  state.score = 0;
+    easyBtnModal.classList.remove("active");
+    mediumBtnModal.classList.remove("active");
+    hardBtnModal.classList.add("active");
+  }
 }
 
 function shuffle(array) {
