@@ -16,13 +16,17 @@
       <div class="game">
         <ul class="difficulty-list">
           <li>
-            <button class="difficulty-btn btn-easy active">Easy</button>
+            <button data-id="easy" class="difficulty-btn btn-easy active">
+              Easy
+            </button>
           </li>
           <li>
-            <button class="difficulty-btn btn-medium">Medium</button>
+            <button data-id="medium" class="difficulty-btn btn-medium">
+              Medium
+            </button>
           </li>
           <li>
-            <button class="difficulty-btn btn-hard">Hard</button>
+            <button data-id="hard" class="difficulty-btn btn-hard">Hard</button>
           </li>
         </ul>
         <ul class="easy"></ul>
@@ -31,7 +35,35 @@
           <h2 class="counter"></h2>
         </div>
       </div>
+      <div class="modal hidden">
+        <h2 class="modal-heading">You lose!</h2>
+        <p class="modal-text">
+          Your score was: <span class="modal-score"></span>
+        </p>
+        <button data-id="retry" class="difficulty-btn btn-retry">
+          Try again
+        </button>
+        <p class="modal-text">Choose a different difficulty</p>
+        <ul class="modal-difficulty-list">
+          <li>
+            <button data-id="easy" class="difficulty-btn modal-btn-easy active">
+              Easy
+            </button>
+          </li>
+          <li>
+            <button data-id="medium" class="difficulty-btn modal-btn-medium">
+              Medium
+            </button>
+          </li>
+          <li>
+            <button data-id="hard" class="difficulty-btn modal-btn-hard">
+              Hard
+            </button>
+          </li>
+        </ul>
+      </div>
     </main>
+    <div class="overlay hidden"></div>
     <script src="script.js"></script>
   </body>
 </html>
